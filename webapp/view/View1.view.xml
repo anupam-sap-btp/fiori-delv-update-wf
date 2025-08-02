@@ -1,0 +1,66 @@
+<mvc:View controllerName="solbdelvdemo.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:smartField="sap.ui.comp.smartfield"
+    xmlns:l="sap.ui.layout"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <l:VerticalLayout id="vl1"
+		class="sapUiContentPadding"
+		width="100%">
+	<Label id="lblDelv" text="Delivery #" labelFor="inputDelv" vAlign="Middle" />	
+	<l:HorizontalLayout id="hl1">
+    
+	<Input  id="inputDelv"
+			width="250px"
+			fieldWidth="80%"
+			showClearIcon="true"
+			submit="onPressFetch"
+			class="sapUiSmallMarginEnd" />
+    <Button id="btnDelv" text="Fetch"
+						press="onPressFetch"
+						ariaDescribedBy="defaultButtonDescription genericButtonDescription"/>
+	
+	</l:HorizontalLayout>		
+	<!-- editTogglable="{= ${OverallGoodsMovementStatus} !== 'C'}" 				 -->
+	<smartForm:SmartForm id="smartForm"
+			editable="false"
+			editTogglable="true" editToggled="clickedToggle"
+			validationMode="Async" 
+            entityType="A_OutbDeliveryHeader"
+			title="Delivery# {DeliveryDocument}">
+    	<smartForm:Group title="Details" id="SFgrp1">
+			<smartForm:GroupElement id="SFge1" >
+				<smartField:SmartField id="SFsf1" value="{SalesOrganization}" />
+			</smartForm:GroupElement>
+
+			<smartForm:GroupElement id="SFge2">
+				<smartField:SmartField id="SFsf2" value="{ShipToParty}" />
+			</smartForm:GroupElement>
+			<smartForm:GroupElement id="SFgex" label="Ship-to Name" visible="{= ${ShipToParty} !== null }">
+				<Text id="txtx" text="{parts: [ { path: 'to_DeliveryDocumentPartner' }, { value: 'abcd' } ], formatter: '.getShipToName'}" />
+			</smartForm:GroupElement>
+
+			<smartForm:GroupElement id="SFge4">
+				<smartField:SmartField id="SFsf4" value="{YY1_LicensePlate_DLH}" />
+			</smartForm:GroupElement>
+		
+			<smartForm:GroupElement id="SFge5">
+				<smartField:SmartField id="SFsf5" value="{YY1_Haulier_DLH}" />
+			</smartForm:GroupElement>
+		</smartForm:Group>
+		<smartForm:Group id="SFgr2" title="Status">
+				<smartForm:GroupElement id="SFge6">
+					<smartField:SmartField id="Sfsf6" value="{OverallPickingStatus}"  />
+				</smartForm:GroupElement>
+				<smartForm:GroupElement id="SFge7">
+					<smartField:SmartField id="Sfsf7" value="{OverallGoodsMovementStatus}"  />
+				</smartForm:GroupElement>
+			</smartForm:Group>
+    </smartForm:SmartForm>                            
+    <Button id="btnSave" text="Save" press="onSave"/>
+	<Button id="btnApprove" text="Request For Approval" press="onApprove"/>
+	</l:VerticalLayout>
+	
+    </Page>
+</mvc:View>
